@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf9f7;
+  --foreground: #18181b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: #3b4ef5;
+  --color-accent-strong: #2a35b8;
+  --color-accent-soft: #e6e8ff;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}

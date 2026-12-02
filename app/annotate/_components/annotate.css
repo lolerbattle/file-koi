@@ -1,0 +1,72 @@
+/*
+ * Styles for PDF.js's selectable-text layer (adapted from PDF.js's own
+ * pdf_viewer.css, Apache-2.0). Every rule starts with an fm-annotate- class,
+ * so nothing here can affect the rest of the app.
+ */
+
+.fm-annotate-page {
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+  overflow: hidden;
+}
+
+.fm-annotate-page .textLayer {
+  color-scheme: only light;
+  position: absolute;
+  text-align: initial;
+  inset: 0;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+  z-index: 1;
+}
+
+.fm-annotate-page .textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  user-select: text;
+}
+
+.fm-annotate-page .textLayer > :not(.markedContent),
+.fm-annotate-page .textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.fm-annotate-page .textLayer .markedContent {
+  display: contents;
+}
+
+.fm-annotate-page .textLayer span[role="img"] {
+  user-select: none;
+  cursor: default;
+}
+
+.fm-annotate-page .textLayer ::selection {
+  background: rgb(59 78 245 / 0.3);
+  color: transparent;
+}
+
+/* Drawing tools: the page doesn't select text. */
+.fm-annotate-notext .textLayer {
+  pointer-events: none;
+  user-select: none;
+}
+.fm-annotate-notext .textLayer :is(span, br) {
+  user-select: none;
+  cursor: inherit;
+}
